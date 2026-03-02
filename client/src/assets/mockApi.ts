@@ -106,7 +106,7 @@ const mockApi = {
                 id: Date.now(),
                 documentId: "doc_food_" + Date.now(),
                 name: payload.data.name,
-                calories: payload.data.calories,
+                calorie: payload.data.calories,
                 mealType: payload.data.mealType,
                 date: new Date().toISOString().split("T")[0],
                 createdAt: new Date().toISOString(),
@@ -129,7 +129,7 @@ const mockApi = {
             const db = getDB();
             return { data: db.activityLogs };
         },
-        create: async (payload: { data: { name: string; duration: number; calories: number } }) => {
+        create: async (payload: { data: { name: string; duration: number; calorie: number } }) => {
             await delay(300);
             const db = getDB();
             const newEntry: ActivityEntry = {
@@ -137,7 +137,7 @@ const mockApi = {
                 documentId: "doc_act_" + Date.now(),
                 name: payload.data.name,
                 duration: payload.data.duration,
-                calories: payload.data.calories,
+                calorie: payload.data.calorie,
                 date: new Date().toISOString().split("T")[0],
                 createdAt: new Date().toISOString(),
             };
